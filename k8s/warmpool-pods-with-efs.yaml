@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-1
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    # PGDATA will be set dynamically by controller when tenant is assigned
+    # For now, use a shared mount point
+    - name: PGDATA
+      value: /mnt/efs/warmpool-1/data
+    ports:
+    - containerPort: 5432
+    volumeMounts:
+    - name: efs-storage
+      mountPath: /mnt/efs
+  volumes:
+  - name: efs-storage
+    persistentVolumeClaim:
+      claimName: efs-warmpool-pvc
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-2
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    - name: PGDATA
+      value: /mnt/efs/warmpool-2/data
+    ports:
+    - containerPort: 5432
+    volumeMounts:
+    - name: efs-storage
+      mountPath: /mnt/efs
+  volumes:
+  - name: efs-storage
+    persistentVolumeClaim:
+      claimName: efs-warmpool-pvc
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-3
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    - name: PGDATA
+      value: /mnt/efs/warmpool-3/data
+    ports:
+    - containerPort: 5432
+    volumeMounts:
+    - name: efs-storage
+      mountPath: /mnt/efs
+  volumes:
+  - name: efs-storage
+    persistentVolumeClaim:
+      claimName: efs-warmpool-pvc

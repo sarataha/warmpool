@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-1
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    ports:
+    - containerPort: 5432
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-2
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    ports:
+    - containerPort: 5432
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: warmpool-3
+  labels:
+    warmpool: "true"
+spec:
+  containers:
+  - name: postgres
+    image: postgres:17
+    env:
+    - name: POSTGRES_PASSWORD
+      value: postgres
+    ports:
+    - containerPort: 5432

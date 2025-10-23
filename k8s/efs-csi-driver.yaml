@@ -1,0 +1,16 @@
+# Install EFS CSI Driver using Helm
+# Run: helm repo add aws-efs-csi-driver https://kubernetes-sigs.github.io/aws-efs-csi-driver/
+# Run: helm upgrade --install aws-efs-csi-driver aws-efs-csi-driver/aws-efs-csi-driver \
+#        --namespace kube-system \
+#        --set image.repository=602401143452.dkr.ecr.us-east-1.amazonaws.com/eks/aws-efs-csi-driver
+
+# Or apply via kubectl (but helm is recommended)
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: efs-csi-controller-sa
+  namespace: kube-system
+---
+# Note: This is a simplified version. For production, use Helm chart above.
+# The Helm chart includes all necessary RBAC, DaemonSet, and Deployment resources.
